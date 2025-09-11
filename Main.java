@@ -23,9 +23,19 @@ public class Main {
         bank.addAccount(acc2);
         bank.addAccount(acc3);
 
-        acc1.deposit(-100);
-        acc2.withdraw(500);
-        bank.transfer("JohnAcc1", "AliceAcc", -300);
+        try {
+            acc1.deposit(200);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        try {
+            acc2.withdraw(500);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        //acc2.withdraw(500);
+        bank.transfer("JohnAcc1", "AliceAcc", 300);
 
         BankUtils.printAllAccounts(customers);
 
