@@ -13,7 +13,7 @@ public class BankUtils {
 
     public static Customer richestCustomer(List<Customer> customers) {
         Customer richest = null;
-        double maxBalance = 0;
+        double maxBalance = Double.NEGATIVE_INFINITY;
         for (Customer c : customers) {
             double total = c.getTotalBalance();
             if (total > maxBalance) {

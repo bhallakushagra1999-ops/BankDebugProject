@@ -13,12 +13,15 @@ public class Account {
     }
 
     public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
         balance += amount;
         transactions.add("Deposited: " + amount);
     }
 
     public void withdraw(double amount) {
-        if (amount >= balance) {
+        if (amount > balance) {
             throw new RuntimeException("Insufficient funds");
         }
         balance -= amount;

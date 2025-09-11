@@ -23,7 +23,10 @@ public class Customer {
     }
 
     public double getTotalBalance() {
-        if (accounts.size() > 0) return accounts.get(0).getBalance();
-        return 0;
+        double total = 0;
+        for (Account acc : accounts) {
+            total += acc.getBalance();
+        }
+        return total;
     }
 }
