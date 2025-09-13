@@ -1,33 +1,43 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Account {
     private String name;
     private double balance;
-    private List<String> transactions;
+    private TransactionHistory history;
 
     public Account(String name, double balance) {
         this.name = name;
         this.balance = balance;
-        this.transactions = new ArrayList<>();
+        this.history = new TransactionHistory();
     }
 
     public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
         balance += amount;
-        transactions.add("Deposited: " + amount);
+        history.add(new Transaction("DEPOSIT", amount));
     }
 
     public void withdraw(double amount) {
-        if (amount >= balance) {
+        if (amount > balance) {
             throw new RuntimeException("Insufficient funds");
         }
         balance -= amount;
-        transactions.add("Withdrew: " + amount);
+        history.add(new Transaction("WITHDRAW", amount));
     }
 
-    public String getName() { return name; }
-    public double getBalance() { return balance; }
+    public String getName() {
+        return name;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
     public void showTransactions() {
-        for (String t : transactions) System.out.println(t);
+        history.showAll();
+    }
+
+    public TransactionHistory getHistory() {
+        return history;
     }
 }
