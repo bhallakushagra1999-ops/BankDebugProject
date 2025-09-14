@@ -1,25 +1,17 @@
 import java.time.LocalDateTime;
 
 public class Transaction {
-    private String type;      // "DEPOSIT", "WITHDRAW", "TRANSFER"
+    private String type;
     private double amount;
-    private LocalDateTime timestamp;
-    public String getType() {
-        return type;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
+    private LocalDateTime time;
 
     public Transaction(String type, double amount) {
         this.type = type;
         this.amount = amount;
-        this.timestamp = LocalDateTime.now();
+        this.time = LocalDateTime.now();
     }
 
     public String toString() {
-        return timestamp + " | " + type + " | " + amount;
+        return time + " | " + type + ": " + amount;
     }
 }

@@ -1,33 +1,48 @@
 public class Main {
     public static void main(String[] args) {
-        Account acc1 = new Account("Kush", 1000);
-        Account acc2 = new Account("Ribhav", 500);
+        // Accounts
+        Account acc1 = new Account("KushAcc1", 1000);
+        Account acc2 = new Account("KushAcc2", 150);
+        SavingsAccount acc3 = new SavingsAccount("RibhavAcc", 500, 0.05); // ❌ Bug: negative interest
+
+        // Customers
+        Customer john = new Customer("Kush");
+        john.addAccount(acc1);
+        john.addAccount(acc2);
+
+        Customer alice = new Customer("Ribhav");
+        alice.addAccount(acc3);
+
+        // Bank
         Bank bank = new Bank();
+        bank.addCustomer(john);
+        bank.addCustomer(alice);
 
-        bank.addAccount(acc1);
-        bank.addAccount(acc2);
-
-        // Valid deposit
+        // Deposit & Withdraw
         acc1.deposit(200);
-
-        // Invalid withdrawal (handled)
         try {
-            acc2.withdraw(600);
+            acc2.withdraw(500); // ❌ Bug: Insufficient funds
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
 
-        // Invalid transfer (negative)
+        // Transfer
         try {
-            bank.transfer("Kush", "Ribhav", -50);
+            bank.transfer("KushAcc1", "RibhavAcc", 300);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
 
-        // Transaction history test
-        acc1.showTransactions();
+        acc3.applyInterest();
 
-        // BUG: getTotalDeposited() logic is broken
-        System.out.println("Total Deposited in Kush: " + acc1.getHistory().getTotalDeposited());
+        // Loan example
+        Loan loan = new Loan("Ribhav", 1000, 0.1);
+        loan.repay(1200); // ❌ Bug: Overpaying loan
+        loan.repay(50);  // ❌ Bug: negative repayment
+
+        // Reports (transactions not included)
+        ReportGenerator report = new ReportGenerator(bank);
+        report.printCustomerReports();
+        report.printRichestCustomer();
     }
 }

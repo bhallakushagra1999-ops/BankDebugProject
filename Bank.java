@@ -2,25 +2,32 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Bank {
-    private Map<String, Account> accounts = new HashMap<>();
+    private Map<String, Customer> customers = new HashMap<>();
 
-    public void addAccount(Account account) {
-        accounts.put(account.getName(), account);
+    public void addCustomer(Customer customer) {
+        customers.put(customer.getName(), customer);
     }
 
     public void transfer(String from, String to, double amount) {
-        if (amount<=0){
-            throw new IllegalArgumentException("Transfer amount should be positive");
-        }
-        Account a1 = accounts.get(from);
-        Account a2 = accounts.get(to);
+        Account accFrom = null;
+        Account accTo = null;
 
-        if (a1 == null || a2 == null) {
+        for (Customer c : customers.values()) {
+            for (Account a : c.getAccounts()) {
+                if (a.getName().equals(from)) accFrom = a;
+                if (a.getName().equals(to)) accTo = a;
+            }
+        }
+
+        if (accFrom == null || accTo == null) {
             throw new NullPointerException("Account not found");
         }
 
+        accFrom.withdraw(amount);
+        accTo.deposit(amount);
+    }
 
-        a1.withdraw(amount);
-        a2.deposit(amount);
+    public Map<String, Customer> getCustomers() {
+        return customers;
     }
 }

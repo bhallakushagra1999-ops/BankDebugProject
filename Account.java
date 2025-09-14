@@ -1,12 +1,15 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Account {
-    private String name;
-    private double balance;
-    private TransactionHistory history;
+    protected String name;
+    protected double balance;
+    protected List<Transaction> transactions;
 
     public Account(String name, double balance) {
         this.name = name;
         this.balance = balance;
-        this.history = new TransactionHistory();
+        this.transactions = new ArrayList<>();
     }
 
     public void deposit(double amount) {
@@ -14,7 +17,7 @@ public class Account {
             throw new IllegalArgumentException("Deposit amount must be positive");
         }
         balance += amount;
-        history.add(new Transaction("DEPOSIT", amount));
+        transactions.add(new Transaction("DEPOSIT", amount));
     }
 
     public void withdraw(double amount) {
@@ -22,7 +25,7 @@ public class Account {
             throw new RuntimeException("Insufficient funds");
         }
         balance -= amount;
-        history.add(new Transaction("WITHDRAW", amount));
+        transactions.add(new Transaction("WITHDRAW", amount));
     }
 
     public String getName() {
@@ -33,11 +36,7 @@ public class Account {
         return balance;
     }
 
-    public void showTransactions() {
-        history.showAll();
-    }
-
-    public TransactionHistory getHistory() {
-        return history;
+    public List<Transaction> getTransactions() {
+        return transactions;
     }
 }

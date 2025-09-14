@@ -14,16 +14,19 @@ public class Customer {
         accounts.add(account);
     }
 
-    public List<Account> getAccounts() {
-        return accounts;
-    }
-
     public String getName() {
         return name;
     }
 
+    public List<Account> getAccounts() {
+        return accounts;
+    }
+
     public double getTotalBalance() {
-        if (accounts.size() > 0) return accounts.get(0).getBalance();
-        return 0;
+        double total = 0;
+        for (Account a : accounts) {
+            total += a.getBalance();
+        }
+        return total;
     }
 }
